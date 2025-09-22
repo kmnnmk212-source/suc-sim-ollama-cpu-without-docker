@@ -32,14 +32,19 @@ export NVM_DIR="$HOME/.nvm"
 
 
 nvm install 22
+
 nvm use 22
 
 المسارات لازم تكون زي: /home/m/.nvm/versions/node/v22.x.x/bin/node
 
 which node
+
 which npm
+
 node -v
+
 npm -v
+
 
 
 
