@@ -1,0 +1,315 @@
+
+
+
+
+
+
+
+
+الحمد لله
+اشتغل سيم فى والس
+بدون دوكر وسريع وجيد
+
+
+
+
+
+https://github.com/waleedlatif1/sim
+
+git clone https://github.com/waleedlatif1/sim.git
+cd sim/sim
+
+
+تمام 👌 المشكلة لسه إنك بعد ما نزلت Node.js جوه WSL، مازلت بتستعمل npm بتاع Windows (/mnt/c/Program Files/nodejs/npm).
+
+يعني خطوات التثبيت نجحت، لكن لازم تتأكد إنك بتستعمل الـ Node + npm اللي في Ubuntu WSL مش اللي في Windows.
+
+نزّل nvm:
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+
+فعل nvm في الجلسة الحالية:
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+
+
+nvm install 22
+nvm use 22
+
+المسارات لازم تكون زي: /home/m/.nvm/versions/node/v22.x.x/bin/node
+
+which node
+which npm
+node -v
+npm -v
+
+
+
+
+
+rm -rf node_modules package-lock.json
+
+npm install
+
+npm run dev
+
+
+
+
+
+
+
+
+
+
+
+
+m@DESKTOP-KG7EJ5G:~$ cd sim/sim
+m@DESKTOP-KG7EJ5G:~/sim/sim$ npm install
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.is
+npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.is
+npm warn deprecated @hey-api/client-fetch@0.5.7: Starting with v0.73.0, this package is bundled directly inside @hey-api/openapi-ts.
+
+> sim@0.1.0 prepare
+> husky
+
+
+added 948 packages, and audited 949 packages in 2m
+
+155 packages are looking for funding
+  run `npm fund` for details
+
+11 vulnerabilities (2 low, 8 moderate, 1 critical)
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+m@DESKTOP-KG7EJ5G:~/sim/sim$ npm run dev
+
+> sim@0.1.0 dev
+> next dev
+
+   ▲ Next.js 15.5.3
+   - Local:        http://localhost:3000
+   - Network:      http://172.29.176.59:3000
+
+ ✓ Starting...
+ ✓ Ready in 2.6s
+ ○ Compiling / ...
+ ✓ Compiled / in 8.5s (1047 modules)
+ ✓ Compiled in 1048ms (437 modules)
+ GET / 200 in 10223ms
+ ○ Compiling /middleware ...
+ ✓ Compiled /middleware in 1396ms (243 modules)
+ ○ Compiling /w/[id] ...
+ ✓ Compiled /w/[id] in 17.1s (4543 modules)
+[2025-09-22T01:10:49.785Z] [WARN] [Ollama Provider] Ollama model instantiation failed. The provider will be disabled. {
+  "error": "fetch failed"
+}
+ GET /w/1 200 in 20143ms
+ ○ Compiling /api/environment ...
+ ✓ Compiled /api/workflows/sync in 7.2s (5300 modules)
+2025-09-22T01:10:58.874Z WARN [Better Auth]: Social provider github is missing clientId or clientSecret
+2025-09-22T01:10:58.875Z WARN [Better Auth]: Social provider google is missing clientId or clientSecret
+[2025-09-22T01:10:58.924Z] [WARN] [WorkflowAPI] [c0848089] Unauthorized workflow access attempt
+ GET /api/workflows/sync 401 in 7918ms
+[2025-09-22T01:10:58.932Z] [WARN] [EnvironmentAPI] [fa360e9d] Unauthorized environment variables access attempt
+ GET /api/environment 401 in 8226ms
+ GET /w/47d36424-ff59-42ee-b922-845daf7a7b17 200 in 591ms
+ ○ Compiling /api/workflows/[id]/status ...
+ ✓ Compiled /api/workflows/[id]/status in 1989ms (5305 modules)
+2025-09-22T01:11:01.716Z WARN [Better Auth]: Social provider github is missing clientId or clientSecret
+2025-09-22T01:11:01.716Z WARN [Better Auth]: Social provider google is missing clientId or clientSecret
+[2025-09-22T01:11:01.773Z] [WARN] [WorkflowAPI] [0d27458b] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 1314ms
+[2025-09-22T01:11:01.780Z] [WARN] [WorkflowAPI] [fb05dc32] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 2178ms
+ GET /w/47d36424-ff59-42ee-b922-845daf7a7b17 200 in 2396ms
+[2025-09-22T01:11:02.156Z] [WARN] [WorkflowAPI] [062db130] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 373ms
+[2025-09-22T01:11:02.204Z] [WARN] [WorkflowAPI] [b103394a] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 420ms
+[2025-09-22T01:11:02.770Z] [ERROR] [WorkflowMiddleware] Validation error: {
+  "error": {
+    "errno": -111,
+    "code": "ECONNREFUSED",
+    "syscall": "connect",
+    "address": "127.0.0.1",
+    "port": 5432
+  }
+}
+[2025-09-22T01:11:02.771Z] [WARN] [WorkflowStatusAPI] [2ea5e721] Workflow access validation failed: Internal server error
+ GET /api/workflows/47d36424-ff59-42ee-b922-845daf7a7b17/status 500 in 3597ms
+[2025-09-22T01:11:02.905Z] [ERROR] [WorkflowMiddleware] Validation error: {
+  "error": {
+    "errno": -111,
+    "code": "ECONNREFUSED",
+    "syscall": "connect",
+    "address": "127.0.0.1",
+    "port": 5432
+  }
+}
+[2025-09-22T01:11:02.905Z] [WARN] [WorkflowStatusAPI] [1ff62098] Workflow access validation failed: Internal server error
+ GET /api/workflows/47d36424-ff59-42ee-b922-845daf7a7b17/status 500 in 123ms
+[2025-09-22T01:11:02.992Z] [ERROR] [WorkflowMiddleware] Validation error: {
+  "error": {
+    "errno": -111,
+    "code": "ECONNREFUSED",
+    "syscall": "connect",
+    "address": "127.0.0.1",
+    "port": 5432
+  }
+}
+[2025-09-22T01:11:02.992Z] [WARN] [WorkflowStatusAPI] [1d1b97db] Workflow access validation failed: Internal server error
+ GET /api/workflows/47d36424-ff59-42ee-b922-845daf7a7b17/status 500 in 78ms
+ ○ Compiling /api/workflows/[id]/variables ...
+ ✓ Compiled /api/workflows/[id]/variables in 1724ms (5307 modules)
+2025-09-22T01:11:05.368Z WARN [Better Auth]: Social provider github is missing clientId or clientSecret
+2025-09-22T01:11:05.368Z WARN [Better Auth]: Social provider google is missing clientId or clientSecret
+[2025-09-22T01:11:05.414Z] [WARN] [WorkflowAPI] [b564e731] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 671ms
+[2025-09-22T01:11:05.420Z] [WARN] [WorkflowAPI] [7e218bd6] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 1715ms
+[2025-09-22T01:11:05.564Z] [WARN] [WorkflowAPI] [93273312] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 141ms
+[2025-09-22T01:11:05.636Z] [WARN] [WorkflowAPI] [276b2e2c] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 209ms
+[2025-09-22T01:11:05.643Z] [WARN] [WorkflowAPI] [953cb2f8] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 211ms
+[2025-09-22T01:11:05.717Z] [WARN] [WorkflowAPI] [d876b1bc] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 131ms
+2025-09-22T01:11:06.811Z WARN [Better Auth]: Social provider github is missing clientId or clientSecret
+2025-09-22T01:11:06.812Z WARN [Better Auth]: Social provider google is missing clientId or clientSecret
+[2025-09-22T01:11:06.836Z] [WARN] [WorkflowVariablesAPI] [a56854de] Unauthorized workflow variables access attempt
+ GET /api/workflows/47d36424-ff59-42ee-b922-845daf7a7b17/variables 401 in 3546ms
+[2025-09-22T01:11:06.962Z] [WARN] [WorkflowVariablesAPI] [a131d587] Unauthorized workflow variables access attempt
+ GET /api/workflows/47d36424-ff59-42ee-b922-845daf7a7b17/variables 401 in 118ms
+[2025-09-22T01:11:07.067Z] [WARN] [WorkflowVariablesAPI] [d2316a1d] Unauthorized workflow variables access attempt
+ GET /api/workflows/47d36424-ff59-42ee-b922-845daf7a7b17/variables 401 in 96ms
+[2025-09-22T01:11:07.169Z] [WARN] [WorkflowVariablesAPI] [2d07cd1e] Unauthorized workflow variables access attempt
+ GET /api/workflows/47d36424-ff59-42ee-b922-845daf7a7b17/variables 401 in 93ms
+[2025-09-22T01:11:07.267Z] [WARN] [WorkflowVariablesAPI] [846a6bba] Unauthorized workflow variables access attempt
+ GET /api/workflows/47d36424-ff59-42ee-b922-845daf7a7b17/variables 401 in 89ms
+[2025-09-22T01:11:07.360Z] [WARN] [WorkflowVariablesAPI] [c893d341] Unauthorized workflow variables access attempt
+ GET /api/workflows/47d36424-ff59-42ee-b922-845daf7a7b17/variables 401 in 87ms
+[2025-09-22T01:11:07.475Z] [WARN] [WorkflowVariablesAPI] [bc75fca0] Unauthorized workflow variables access attempt
+ GET /api/workflows/47d36424-ff59-42ee-b922-845daf7a7b17/variables 401 in 105ms
+[2025-09-22T01:11:07.561Z] [WARN] [WorkflowVariablesAPI] [35f3a33a] Unauthorized workflow variables access attempt
+ GET /api/workflows/47d36424-ff59-42ee-b922-845daf7a7b17/variables 401 in 77ms
+[2025-09-22T01:11:07.660Z] [WARN] [WorkflowVariablesAPI] [392019dc] Unauthorized workflow variables access attempt
+ GET /api/workflows/47d36424-ff59-42ee-b922-845daf7a7b17/variables 401 in 91ms
+[2025-09-22T01:11:07.780Z] [WARN] [WorkflowVariablesAPI] [d54f03ce] Unauthorized workflow variables access attempt
+ GET /api/workflows/47d36424-ff59-42ee-b922-845daf7a7b17/variables 401 in 112ms
+[2025-09-22T01:11:07.872Z] [WARN] [WorkflowVariablesAPI] [763493f9] Unauthorized workflow variables access attempt
+ GET /api/workflows/47d36424-ff59-42ee-b922-845daf7a7b17/variables 401 in 85ms
+[2025-09-22T01:11:07.985Z] [WARN] [WorkflowVariablesAPI] [eefe92aa] Unauthorized workflow variables access attempt
+ GET /api/workflows/47d36424-ff59-42ee-b922-845daf7a7b17/variables 401 in 109ms
+2025-09-22T01:11:08.435Z WARN [Better Auth]: Social provider github is missing clientId or clientSecret
+2025-09-22T01:11:08.438Z WARN [Better Auth]: Social provider google is missing clientId or clientSecret
+[2025-09-22T01:11:10.566Z] [WARN] [WorkflowAPI] [56b5a427] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 159ms
+[2025-09-22T01:11:10.668Z] [WARN] [WorkflowAPI] [b4ac8c3f] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 97ms
+[2025-09-22T01:11:20.745Z] [WARN] [WorkflowAPI] [4ed702bc] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 117ms
+[2025-09-22T01:11:20.845Z] [WARN] [WorkflowAPI] [2d2d7ced] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 95ms
+[2025-09-22T01:11:51.585Z] [WARN] [WorkflowAPI] [93dd9dc8] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 145ms
+[2025-09-22T01:11:51.690Z] [WARN] [WorkflowAPI] [b03ae649] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 99ms
+[2025-09-22T01:12:10.114Z] [WARN] [WorkflowAPI] [4086ffef] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 126ms
+[2025-09-22T01:12:10.212Z] [WARN] [WorkflowAPI] [3e7225ef] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 93ms
+[2025-09-22T01:12:21.525Z] [WARN] [WorkflowAPI] [8fa9ed49] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 115ms
+[2025-09-22T01:12:21.619Z] [WARN] [WorkflowAPI] [fc03c96e] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 89ms
+[2025-09-22T01:12:31.164Z] [WARN] [WorkflowAPI] [7b15f7b8] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 182ms
+[2025-09-22T01:12:31.287Z] [WARN] [WorkflowAPI] [e3bd8a55] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 116ms
+[2025-09-22T01:12:35.390Z] [WARN] [WorkflowAPI] [5cf4cc43] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 136ms
+[2025-09-22T01:12:35.492Z] [WARN] [WorkflowAPI] [fa25d1d2] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 97ms
+[2025-09-22T01:12:41.840Z] [WARN] [WorkflowAPI] [f3471a6b] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 128ms
+[2025-09-22T01:12:41.940Z] [WARN] [WorkflowAPI] [c2713fc1] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 95ms
+[2025-09-22T01:12:44.158Z] [WARN] [WorkflowAPI] [1cfaec4c] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 117ms
+[2025-09-22T01:12:44.275Z] [WARN] [WorkflowAPI] [82f36cae] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 112ms
+[2025-09-22T01:12:47.502Z] [WARN] [WorkflowAPI] [be9bc7ec] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 108ms
+[2025-09-22T01:12:47.605Z] [WARN] [WorkflowAPI] [0df0431a] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 97ms
+[2025-09-22T01:12:48.082Z] [WARN] [WorkflowAPI] [4207f77a] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 131ms
+[2025-09-22T01:12:48.176Z] [WARN] [WorkflowAPI] [3dff8742] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 79ms
+[2025-09-22T01:12:50.497Z] [WARN] [WorkflowAPI] [3dc8c2ce] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 111ms
+[2025-09-22T01:12:50.618Z] [WARN] [WorkflowAPI] [3637e101] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 115ms
+[2025-09-22T01:12:50.668Z] [WARN] [WorkflowAPI] [495be9d6] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 133ms
+[2025-09-22T01:12:50.748Z] [WARN] [WorkflowAPI] [17848316] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 76ms
+[2025-09-22T01:12:52.914Z] [WARN] [WorkflowAPI] [676585c3] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 114ms
+[2025-09-22T01:12:52.995Z] [WARN] [WorkflowAPI] [23d60bd6] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 76ms
+[2025-09-22T01:13:20.663Z] [WARN] [WorkflowAPI] [a5e8f16a] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 169ms
+[2025-09-22T01:13:20.826Z] [WARN] [WorkflowAPI] [f0778f33] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 152ms
+ ○ Compiling /api/workflows/[id]/stats ...
+ ✓ Compiled /api/workflows/[id]/stats in 2.4s (5322 modules)
+[2025-09-22T01:13:30.304Z] [ERROR] [WorkflowStatsAPI] Error updating workflow stats: {
+  "message": "connect ECONNREFUSED 127.0.0.1:5432",
+  "stack": "Error: connect ECONNREFUSED 127.0.0.1:5432\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)\n    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)",
+  "errno": -111,
+  "code": "ECONNREFUSED",
+  "syscall": "connect",
+  "address": "127.0.0.1",
+  "port": 5432
+}
+ POST /api/workflows/47d36424-ff59-42ee-b922-845daf7a7b17/stats?runs=1 500 in 3565ms
+[2025-09-22T01:13:30.359Z] [ERROR] [WorkflowMiddleware] Validation error: {
+  "error": {
+    "errno": -111,
+    "code": "ECONNREFUSED",
+    "syscall": "connect",
+    "address": "127.0.0.1",
+    "port": 5432
+  }
+}
+[2025-09-22T01:13:30.359Z] [WARN] [WorkflowLogAPI] [b264695e] Workflow access validation failed: Internal server error
+ POST /api/workflows/47d36424-ff59-42ee-b922-845daf7a7b17/log 500 in 3665ms
+2025-09-22T01:13:50.877Z WARN [Better Auth]: Social provider github is missing clientId or clientSecret
+2025-09-22T01:13:50.878Z WARN [Better Auth]: Social provider google is missing clientId or clientSecret
+[2025-09-22T01:13:50.888Z] [WARN] [WorkflowAPI] [5b774b24] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 442ms
+[2025-09-22T01:13:50.978Z] [WARN] [WorkflowAPI] [4bf21e6a] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 84ms
+[2025-09-22T01:14:20.517Z] [WARN] [WorkflowAPI] [d6b17df8] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 106ms
+[2025-09-22T01:14:20.618Z] [WARN] [WorkflowAPI] [927782c2] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 96ms
+[2025-09-22T01:14:50.510Z] [WARN] [WorkflowAPI] [9615ed39] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 131ms
+[2025-09-22T01:14:50.610Z] [WARN] [WorkflowAPI] [d644fc0e] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 96ms
+[2025-09-22T01:15:20.478Z] [WARN] [WorkflowAPI] [7b6ae612] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 121ms
+[2025-09-22T01:15:20.575Z] [WARN] [WorkflowAPI] [0720cd6e] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 91ms
+[2025-09-22T01:15:51.273Z] [WARN] [WorkflowAPI] [270b29cf] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 113ms
+[2025-09-22T01:15:51.363Z] [WARN] [WorkflowAPI] [388db8b3] Unauthorized workflow sync attempt
+ POST /api/workflows/sync 401 in 85ms
